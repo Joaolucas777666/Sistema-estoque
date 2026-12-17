@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Estoque</title>
+    <link rel="icon" href="assets/icon.png" type="image/x-icon">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>    
+
+    <h1 class="h1">Sistema de Estoque</h1>
+    <main class="layout">
+    <section class="caixa-cadastro">
+        <!-- formulário de cadastro -->
+        <form id="form-produto"> 
+        <h2>Cadastro de Produtos</h2>
+        <!-- campos do formulário -->
+        <label for="nome-produto">Nome do Produto:</label>
+        <input type="text" id="nome-produto" name="nome-produto" required>
+        
+        <label for="quantidade-produto">Quantidade:</label>
+        <input type="number" id="quantidade-produto" name="quantidade-produto" required>
+        
+        <label for="preco-produto">Preço:</label>
+        <input type="number" step="0.01" id="preco-produto" name="preco-produto" required>
+        
+        <label for="sku-produto">Código do Produto:</label>
+        <input type="text" id="sku-produto" name="sku-produto" required>
+
+        <label for="descricao-produto">Descrição:</label>
+        <input type="text" id="descricao-produto" name="descricao-produto">
+
+        <button type="submit">Adicionar Produto</button>
+        <input type="reset" value="Limpar Campos">
+    </form>
+    </section>
+
+    <section class="caixa-produtos">
+        <h2>Produtos</h2>
+        <!-- Buscar produtos -->
+        <input type="text" id="busca-produto" placeholder="Buscar produto...">
+        <!-- Lista vazia que será preenchida com os produtos -->
+        <ul id="lista-produtos"></ul>
+    </section>
+    </main>
+
+    <script src="app.js"></script>
+    <script src="api.js"></script>
+</body>
+</html>
