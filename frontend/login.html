@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login — Sistema de Estoque</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="assets/icon.png">
+</head>
+<body>
+    
+    <main class=" tela-login">
+        <section class="caixa-login">
+            <h1>Login</h1>
+            <p>Por favor, faça login para continuar.</p>
+            <form id="form-login">
+                <label for="usuario-login">Usuário:</label>
+                <input type="text" id="usuario-login" autocomplete="username" required>
+                
+                <label for="senha-login">Senha:</label>
+                <input type="password" id="senha-login" name="senha" autocomplete="current-password" required>
+                
+                <p id="mensagem-login"></p>
+                <button type="submit">Entrar</button>
+            </form>
+        </section>
+    </main> 
+        
+    <script src="api.js"></script>
+    <script src="login.js"></script>
+</body>
+</html>
