@@ -2,6 +2,8 @@ package bkdev.estoque.service;
 
 import bkdev.estoque.model.produto;
 import bkdev.estoque.repository.produtoRepository;
+import jakarta.transaction.Transactional;
+
 import java.util.List;
 import org.springframework.stereotype.Service;
 
@@ -12,17 +14,34 @@ public class produtoService {
 
     public produtoService(produtoRepository repository) {
         this.repository = repository;
-    }// parte que faz a ponte com o repository
+    }
 
     public produto cadastrar(produto novoProduto) {
         if (repository.existsBySku(novoProduto.getSku())) {
             throw new IllegalArgumentException("Já existe um produto com este SKU.");
         }
+        if (novoProduto.getQuantidade() < 0) {
+            throw new IllegalArgumentException("Quantidade inicial não pode ser negativa.");
+        }
         return repository.save(novoProduto);
     }
 
-    public List<produto> listarEstoqueBaixo(Integer limite) {
-        return repository.findByQuantidadeLessThanEqual(limite);
+    @Transactional
+    public produto darBaixaPorSku(String sku, int quantidadeVendida) {
+        if (quantidadeVendida <= 0) {
+            throw new IllegalArgumentException("Quantidade de baixa deve ser maior que zero.");
+        }
+
+        produto item = repository.findBySku(sku)
+                .orElseThrow(() -> new IllegalArgumentException("Produto não encontrado para o SKU: " + sku));
+
+        int novoSaldo = item.getQuantidade() - quantidadeVendida;
+        if (novoSaldo < 0) {
+            throw new IllegalStateException("Estoque insuficiente para o SKU: " + sku);
+        }
+
+        item.setQuantidade(novoSaldo);
+        return repository.save(item);
     }
 }
 
