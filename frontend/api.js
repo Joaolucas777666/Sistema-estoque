@@ -18,3 +18,15 @@ async function cadastrarProduto(produto) {
   });
   return resposta.json();
 }
+
+async function fazerLogin(usuario, senha) {
+  const resposta = await fetch(API + "/auth/login", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ usuario, senha })
+  });
+  if (!resposta.ok) {
+    throw new Error("login recusado");
+  }
+  return resposta.json();
+}
