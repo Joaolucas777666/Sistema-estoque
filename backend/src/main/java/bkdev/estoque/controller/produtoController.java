@@ -13,6 +13,7 @@ import bkdev.estoque.model.produto;
 import bkdev.estoque.service.produtoService;
 
 @RestController
+// avisa ao string q é um controller
 @RequestMapping("/produtos")
 // entao afinal @RequestMapping("/produtos") serve para guiar ao spring para
 // qual controller deve mandar a requisição
