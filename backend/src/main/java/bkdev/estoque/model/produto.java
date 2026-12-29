@@ -11,6 +11,11 @@ import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
+
+// feito por buda: faltava este import. @NotNull e a anotacao
+// de campo obrigatorio para numero; @NotBlank, que ja estava
+// aqui, so serve para texto.
+import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.PositiveOrZero;
 
 @Entity
@@ -32,13 +37,21 @@ public class produto {
     @NotBlank(message = "A descrição é obrigatoria")
     @Column(nullable = false, length = 150)
     private String descricao;
-
-    @NotBlank(message = "O preço é obrigatorio")
+    
+    // feito por buda: aqui estava @NotBlank, e esse foi o erro.
+    // @NotBlank verifica se um TEXTO nao esta vazio, mas preco
+    // e BigDecimal, um numero. O validador nao sabe aplicar
+    // "nao-branco" em numero e quebrava o cadastro inteiro com
+    // UnexpectedTypeException. Para numero, o certo e @NotNull,
+    // que so exige que o campo venha preenchido.
+    @NotNull(message = "O preço é obrigatorio")
     @PositiveOrZero(message = "O preço nao pode ser negativo")
     @Column(nullable = false, precision = 10, scale = 2)
     private BigDecimal preco;
 
-    @NotBlank(message = "a quantidade deve ser obrigatoria")
+    // feito por buda: mesmo caso do preco, quantidade e numero
+    // (Integer), @NotBlank nao serve, trocado por @NotNull.
+    @NotNull(message = "a quantidade deve ser obrigatoria")
     @Min(value = 0, message = "Coloque um valor valido")
     @Column(nullable = false)
     private Integer quantidade;
