@@ -9,8 +9,18 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+// essas anotações servem para avisar ao spring que é um controller
+//  e que ele deve receber requisições
+// feito por buda
+import org.springframework.web.bind.annotation.CrossOrigin;
+
 import bkdev.estoque.model.produto;
 import bkdev.estoque.service.produtoService;
+
+// essa anotação serve para permitir que o front-end acesse o back-end,
+//  mesmo estando em portas diferentes
+// feito por buda
+@CrossOrigin(origins = "http://localhost:5500")
 
 @RestController
 // avisa ao string q é um controller
