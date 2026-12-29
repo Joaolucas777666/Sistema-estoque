@@ -19,6 +19,7 @@ async function cadastrarProduto(produto) {
   return resposta.json();
 }
 
+// função para login do usuário
 async function fazerLogin(usuario, senha) {
   const resposta = await fetch(API + "/auth/login", {
     method: "POST",
@@ -27,6 +28,19 @@ async function fazerLogin(usuario, senha) {
   });
   if (!resposta.ok) {
     throw new Error("login recusado");
+  }
+  return resposta.json();
+}
+
+// função para dar baixa em um produto no backend
+async function darBaixa(sku, quantidade) {
+  const resposta = await fetch(API + "/produtos/" + sku + "/baixa", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ quantidade })
+  });
+  if (!resposta.ok) {
+    throw new Error("falha ao dar baixa no produto");
   }
   return resposta.json();
 }
